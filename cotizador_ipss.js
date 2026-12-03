@@ -106,40 +106,6 @@ function renderSedesDisponibles(carrera, modalidad) {
   return sedes.map((sede) => `<span class="t-campus-chip">${sede}</span>`).join('');
 }
 
-const CARRERAS = [
-  { n: 'ADMINISTRACIÓN PÚBLICA', modalidades: { online: 2000000, diurno: null, vespertino: null } },
-  { n: 'AUDITORÍA', modalidades: { online: 1995000, diurno: null, vespertino: null } },
-  { n: 'CONTABILIDAD GENERAL', modalidades: { online: 1995000, diurno: null, vespertino: null } },
-  { n: 'INGENIERÍA INDUSTRIAL', modalidades: { online: 1980000, diurno: null, vespertino: null } },
-  { n: 'INGENIERÍA EN ADMINISTRACIÓN DE EMPRESAS', modalidades: { online: 2060000, diurno: 1980000, vespertino: 1995000 } },
-  { n: 'INGENIERÍA EN CIENCIA DE DATOS', modalidades: { online: 2070000, diurno: null, vespertino: null } },
-  { n: 'INGENIERÍA EN CIBERSEGURIDAD', modalidades: { online: 2340000, diurno: 2220000, vespertino: 2390000 } },
-  { n: 'INGENIERÍA EN CONECTIVIDAD Y REDES', modalidades: { online: 2175000, diurno: 2220000, vespertino: 2470000 } },
-  { n: 'INGENIERÍA EN FINANZAS', modalidades: { online: 1980000, diurno: null, vespertino: null } },
-  { n: 'INGENIERÍA EN INFORMÁTICA', modalidades: { online: 2240000, diurno: 2220000, vespertino: 2430000 } },
-  { n: 'INGENIERÍA EN LOGÍSTICA', modalidades: { online: 2060000, diurno: 1980000, vespertino: 1995000 } },
-  { n: 'INGENIERÍA EN MARKETING DIGITAL', modalidades: { online: 1980000, diurno: null, vespertino: null } },
-  { n: 'INGENIERÍA EN PREVENCIÓN DE RIESGOS', modalidades: { online: 1980000, diurno: null, vespertino: null } },
-  { n: 'INGENIERÍA EN RECURSOS HUMANOS', modalidades: { online: 1980000, diurno: null, vespertino: null } },
-  { n: 'INGENIERÍA EN SEGURIDAD PRIVADA', modalidades: { online: 2060000, diurno: null, vespertino: null } },
-  { n: 'NATUROPATÍA', modalidades: { online: null, diurno: null, vespertino: 1980000 } },
-  { n: 'TÉCNICO EN ADMINISTRACIÓN DE EMPRESAS', modalidades: { online: 2060000, diurno: 1980000, vespertino: 1995000 } },
-  { n: 'TÉCNICO EN ADMINISTRACIÓN PÚBLICA', modalidades: { online: 2000000, diurno: null, vespertino: null } },
-  { n: 'TÉCNICO EN CIENCIA DE DATOS', modalidades: { online: 2070000, diurno: null, vespertino: null } },
-  { n: 'TÉCNICO EN CIBERSEGURIDAD', modalidades: { online: 2340000, diurno: 2220000, vespertino: 2390000 } },
-  { n: 'TÉCNICO EN CONECTIVIDAD Y REDES', modalidades: { online: 2175000, diurno: 2220000, vespertino: 2470000 } },
-  { n: 'TÉCNICO EN ENFERMERÍA', modalidades: { online: null, diurno: 2090000, vespertino: 2110000 } },
-  { n: 'TÉCNICO EN ENFERMERÍA E INSTRUMENTACIÓN QUIRÚRGICA', modalidades: { online: null, diurno: null, vespertino: 1890000 } },
-  { n: 'TÉCNICO EN FARMACIA', modalidades: { online: null, diurno: null, semipresencial: 1980000 } },
-  { n: 'TÉCNICO EN FINANZAS', modalidades: { online: 1980000, diurno: null, vespertino: null } },
-  { n: 'TÉCNICO EN INFRAESTRUCTURA CLOUD', modalidades: { online: 1980000, diurno: null, vespertino: null } },
-  { n: 'TÉCNICO EN LOGÍSTICA', modalidades: { online: 2060000, diurno: 1980000, vespertino: 1995000 } },
-  { n: 'TÉCNICO EN MARKETING DIGITAL', modalidades: { online: 1980000, diurno: null, vespertino: null } },
-  { n: 'TÉCNICO EN PREVENCIÓN DE RIESGOS', modalidades: { online: 1980000, diurno: null, vespertino: null } },
-  { n: 'TÉCNICO EN PROGRAMACIÓN Y ANALISIS DE SISTEMAS', modalidades: { online: 2240000, diurno: 2220000, vespertino: 2430000 } },
-  { n: 'TÉCNICO EN RECURSOS HUMANOS', modalidades: { online: 1980000, diurno: null, vespertino: null } },
-];
-
 const CARRERAS_2027 = [
   { n: 'ADMINISTRACIÓN PÚBLICA', modalidades: { online: 2106000, diurno: null, vespertino: null, semipresencial: null } },
   { n: 'AUDITORÍA', modalidades: { online: 2214000, diurno: null, vespertino: null, semipresencial: null } },
@@ -194,26 +160,8 @@ const CARRERAS_2027 = [
   { n: 'TÉCNICO EN PROGRAMACIÓN / ANÁLISIS DE SISTEMAS', modalidades: { online: 2307000, diurno: 2338000, vespertino: 2559000, semipresencial: null } },
 ];
 
-const DIPLOMADOS = [
-  { n: 'DIPLOMADO EN CIBERSEGURIDAD', modalidades: { online: 990000 } },
-  { n: 'DIPLOMADO EN FULL STACK', modalidades: { online: 990000 } },
-  { n: 'DIPLOMADO EN REDES INDUSTRIALES', modalidades: { online: 990000 } },
-  { n: 'DIPLOMADO EN ARQUITECTURA CLOUD', modalidades: { online: 990000 } },
-  { n: 'DIPLOMADO EN GESTIÓN DE PROYECTOS TI', modalidades: { online: 990000 } },
-  { n: 'DIPLOMADO EN UX/UI CON IA APLICADA', modalidades: { online: 990000 } },
-  { n: 'DIPLOMADO EN IA GENERATIVA APLICADA', modalidades: { online: 990000 } },
-  { n: 'DIPLOMADO EN INFRAESTRUCTURA CLOUD', modalidades: { online: 990000 } },
-  { n: 'DIPLOMADO EN SEGURIDAD OFENSIVA', modalidades: { online: 990000 } },
-  { n: 'DIPLOMADO EN HOSPITALIZACION DOMICILIARIA', modalidades: { online: 990000 } },
-  { n: 'DIPLOMADO EN CUIDADOS INTEGRALES', modalidades: { online: 990000 } },
-  { n: 'DIPLOMADO EN CURACIONES AVANZADAS', modalidades: { online: 990000 } },
-  { n: 'DIPLOMADO EN CUIDADOS PALIATIVOS', modalidades: { online: 990000 } },
-];
-
 const CATALOGOS = {
-  '2026': { label: 'Carreras 2026', items: CARRERAS },
   '2027': { label: 'Nuevas carreras 2027', items: CARRERAS_2027 },
-  diplomados: { label: 'Diplomados', items: DIPLOMADOS },
 };
 
 const elements = {
@@ -226,9 +174,7 @@ const elements = {
   notif: document.getElementById('notif'),
   descuento: document.getElementById('selDescuento'),
   botonesCatalogo: {
-    2026: document.getElementById('catalog-2026'),
     2027: document.getElementById('catalog-2027'),
-    diplomados: document.getElementById('catalog-diplomados'),
   },
   botonesModalidad: MODALIDADES.map(({ key }) => document.getElementById(`btn-${key}`)),
   botonesCuotas: {
@@ -243,7 +189,7 @@ let cuotasSel = 10;
 let notifTimer = null;
 
 function getCuotasDisponibles() {
-  return getCatalogoActual() === CATALOGOS.diplomados ? [5] : [10, 12];
+  return [10, 12];
 }
 
 function actualizarCuotasDisponibles() {
@@ -264,7 +210,7 @@ function formatMoney(value) {
 }
 
 function getCatalogoActual() {
-  return CATALOGOS[elements.categoria.value] || CATALOGOS['2026'];
+  return CATALOGOS[elements.categoria.value] || CATALOGOS['2027'];
 }
 
 function getCarrera() {
