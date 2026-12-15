@@ -233,6 +233,9 @@ const elements = {
   tarjetaContainer: document.getElementById('tarjetaContainer'),
   notif: document.getElementById('notif'),
   descuento: document.getElementById('selDescuento'),
+  cierre: document.getElementById('selCierre'),
+  btnWhatsapp: document.getElementById('btnWhatsapp'),
+  textoWhatsapp: document.getElementById('txtWhatsapp'),
   botonesCatalogo: {
     2027: document.getElementById('catalog-2027'),
   },
@@ -351,6 +354,7 @@ function actualizarCatalogo() {
   actualizarCuotasDisponibles();
   elements.preview.classList.remove('visible');
   elements.tarjetaContainer.innerHTML = '';
+  ocultarTextoWhatsapp();
 }
 
 function seleccionarCatalogo(catalogo) {
@@ -361,6 +365,7 @@ function seleccionarCatalogo(catalogo) {
 function actualizarModalidades() {
   resetModalidades();
   elements.preview.classList.remove('visible');
+  ocultarTextoWhatsapp();
   const carrera = getCarrera();
   if (!carrera) {
     actualizarSedesDisponibles();
@@ -389,7 +394,7 @@ function seleccionarModalidad(key) {
     boton.classList.toggle('active', boton.id === `btn-${key}`);
   });
   actualizarSedesDisponibles();
-  if (elements.preview.classList.contains('visible')) generarTarjeta(false);
+  refrescarSalidas();
 }
 
 function seleccionarCuotas(cuotas) {
@@ -400,28 +405,125 @@ function seleccionarCuotas(cuotas) {
   Object.entries(elements.botonesCuotas).forEach(([valor, boton]) => {
     boton.classList.toggle('active', Number(valor) === cuotas);
   });
-  if (elements.preview.classList.contains('visible')) generarTarjeta(false);
+  refrescarSalidas();
 }
 
-function generarTarjeta(desplazar = true) {
+// Cálculos comunes de la tarjeta y del texto de WhatsApp.
+// Devuelve { error } si falta la carrera o la modalidad.
+function calcularCotizacion() {
   const carrera = getCarrera();
-  if (!carrera) {
-    return mostrarNotif('⚠️ Selecciona una carrera');
-  }
-  if (!modSel) {
-    return mostrarNotif('⚠️ Selecciona una modalidad');
-  }
+  if (!carrera) return { error: '⚠️ Selecciona una carrera' };
+  if (!modSel) return { error: '⚠️ Selecciona una modalidad' };
 
   const arancelBase = carrera.modalidades[modSel];
   const descuentoPct = Number(elements.descuento?.value || 0);
   const arancelFinal = Math.round(arancelBase * (1 - descuentoPct / 100));
-  const mensual = Math.round(arancelFinal / cuotasSel);
   const cuotasAlt = cuotasSel === 12 ? 10 : 12;
-  const mensualAlt = Math.round(arancelFinal / cuotasAlt);
-  const ahorroPrimerAnio = (arancelBase - arancelFinal) + MATRICULA_REFERENCIAL;
-  const info = INFO_CARRERAS[normalizarNombreCarrera(carrera.n)];
-  const nombre = (elements.nombre?.value || '').trim();
-  const modalidad = MODALIDADES.find((item) => item.key === modSel)?.label || modSel;
+
+  return {
+    carrera,
+    arancelBase,
+    descuentoPct,
+    arancelFinal,
+    mensual: Math.round(arancelFinal / cuotasSel),
+    cuotasAlt,
+    mensualAlt: Math.round(arancelFinal / cuotasAlt),
+    mensual12: Math.round(arancelFinal / 12),
+    mensual10: Math.round(arancelFinal / 10),
+    ahorroPrimerAnio: (arancelBase - arancelFinal) + MATRICULA_REFERENCIAL,
+    info: INFO_CARRERAS[normalizarNombreCarrera(carrera.n)],
+    nombre: (elements.nombre?.value || '').trim(),
+    modalidad: MODALIDADES.find((item) => item.key === modSel)?.label || modSel,
+  };
+}
+
+const PALABRAS_MINUSCULA = new Set(['a', 'al', 'con', 'de', 'del', 'e', 'el', 'en', 'la', 'las', 'los', 'para', 'por', 'y']);
+
+// "TÉCNICO EN RRHH" → "Técnico en RRHH": conectores en minúscula, siglas sin vocales intactas.
+function formatoTitulo(nombre) {
+  return nombre
+    .split(' ')
+    .map((palabra, i) => {
+      const minuscula = palabra.toLocaleLowerCase('es');
+      if (i > 0 && PALABRAS_MINUSCULA.has(minuscula)) return minuscula;
+      if (!/[AEIOUÁÉÍÓÚ]/i.test(palabra)) return palabra;
+      return minuscula.replace(/\p{L}/u, (letra) => letra.toLocaleUpperCase('es'));
+    })
+    .join(' ');
+}
+
+function armarTextoWhatsapp(c) {
+  const duracion = c.info
+    ? ` · Duración: ${c.info.duracion}${c.info.salidaIntermedia ? ' · Título técnico a los 2 años' : ''}`
+    : '';
+  const primeraCuota = FECHA_PRIMERA_CUOTA.replace(/ de \d{4}$/, '');
+  const cierre = elements.cierre?.value || '';
+
+  const lineas = [];
+  if (c.nombre) lineas.push(`${c.nombre}, te comparto los aranceles 👇`, '');
+  lineas.push(
+    `📋 *Aranceles 2027 · ${formatoTitulo(c.carrera.n)}*`,
+    `${c.modalidad}${duracion}`,
+    '',
+    `💰 *Arancel anual:* ~${formatMoney(c.arancelBase)}~ → *${formatMoney(c.arancelFinal)}*`,
+    `(${c.descuentoPct}% de beca por toda la carrera)`,
+    `🎓 *Matrícula:* ~${formatMoney(MATRICULA_REFERENCIAL)}~ *$0*`,
+    '',
+    `💳 12 cuotas de *${formatMoney(c.mensual12)}* o 10 cuotas de *${formatMoney(c.mensual10)}*`,
+    `📅 *Primera cuota:* ${primeraCuota} · *Clases:* ${FECHA_INICIO_CLASES}`,
+  );
+  if (cierre) lineas.push('', cierre);
+  return lineas.join('\n');
+}
+
+function actualizarTextoWhatsapp() {
+  const c = calcularCotizacion();
+  if (c.error) {
+    ocultarTextoWhatsapp();
+    return null;
+  }
+  const texto = armarTextoWhatsapp(c);
+  elements.textoWhatsapp.value = texto;
+  elements.textoWhatsapp.classList.add('visible');
+  return texto;
+}
+
+function ocultarTextoWhatsapp() {
+  elements.textoWhatsapp.value = '';
+  elements.textoWhatsapp.classList.remove('visible');
+}
+
+async function copiarWhatsapp() {
+  const c = calcularCotizacion();
+  if (c.error) return mostrarNotif(c.error);
+
+  const texto = actualizarTextoWhatsapp();
+  try {
+    await navigator.clipboard.writeText(texto);
+  } catch {
+    // Respaldo si el navegador bloquea la API del portapapeles.
+    elements.textoWhatsapp.select();
+    if (!document.execCommand('copy')) {
+      return mostrarNotif('⚠️ No se pudo copiar: selecciona el texto y cópialo a mano');
+    }
+  }
+  mostrarNotif('✅ Copiado, pégalo en WhatsApp');
+}
+
+// Mantiene al día la tarjeta y el texto si ya están a la vista.
+function refrescarSalidas() {
+  if (elements.preview.classList.contains('visible')) generarTarjeta(false);
+  if (elements.textoWhatsapp.classList.contains('visible')) actualizarTextoWhatsapp();
+}
+
+function generarTarjeta(desplazar = true) {
+  const c = calcularCotizacion();
+  if (c.error) return mostrarNotif(c.error);
+
+  const {
+    carrera, arancelBase, descuentoPct, arancelFinal, mensual,
+    cuotasAlt, mensualAlt, ahorroPrimerAnio, info, nombre, modalidad,
+  } = c;
 
   const metaHtml = info
     ? `<div class="t-course-meta">
@@ -544,14 +646,16 @@ function init() {
     elements.descuento.addEventListener('change', () => {
       const value = Number(elements.descuento.value || 0);
       mostrarNotif(`💸 Descuento activo: ${value}%`);
-      if (elements.preview.classList.contains('visible')) generarTarjeta(false);
+      refrescarSalidas();
     });
   }
   if (elements.nombre) {
-    elements.nombre.addEventListener('input', () => {
-      if (elements.preview.classList.contains('visible')) generarTarjeta(false);
-    });
+    elements.nombre.addEventListener('input', refrescarSalidas);
   }
+  if (elements.cierre) {
+    elements.cierre.addEventListener('change', refrescarSalidas);
+  }
+  elements.btnWhatsapp.addEventListener('click', copiarWhatsapp);
   elements.notif.addEventListener('click', () => {
     clearTimeout(notifTimer);
     elements.notif.style.display = 'none';

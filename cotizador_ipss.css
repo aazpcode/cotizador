@@ -546,6 +546,47 @@ select:focus,
   background: linear-gradient(180deg, #214777, var(--primary-strong));
 }
 
+.gen-btns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.btn-wsp {
+  background: linear-gradient(180deg, #1f9d55, #15803d);
+  box-shadow: 0 10px 24px rgba(21, 128, 61, 0.18);
+}
+
+.btn-wsp:hover {
+  background: linear-gradient(180deg, #22a85b, #166534);
+}
+
+.wsp-text {
+  display: none;
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  background: #f8fbff;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.wsp-text.visible {
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .gen-btns {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
 .btn-accion {
   flex: 1;
   padding: 10px;

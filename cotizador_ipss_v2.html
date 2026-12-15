@@ -86,7 +86,20 @@
       </select>
     </div>
 
-    <button class="btn-gen">Generar tarjeta →</button>
+    <div class="field">
+      <label for="selCierre">Pregunta de cierre (WhatsApp)</label>
+      <select id="selCierre">
+        <option value="¿Cuál de las dos formas de pago te acomoda más?" selected>¿Cuál de las dos formas de pago te acomoda más?</option>
+        <option value="¿Estos valores se ajustan a tu presupuesto?">¿Estos valores se ajustan a tu presupuesto?</option>
+        <option value="">(sin pregunta)</option>
+      </select>
+    </div>
+
+    <div class="gen-btns">
+      <button type="button" class="btn-gen">Generar tarjeta →</button>
+      <button type="button" class="btn-gen btn-wsp" id="btnWhatsapp">📋 Copiar para WhatsApp</button>
+    </div>
+    <textarea id="txtWhatsapp" class="wsp-text" readonly rows="12" aria-label="Texto para WhatsApp"></textarea>
   </div>
 
   <div class="preview-section" id="previewSection">
