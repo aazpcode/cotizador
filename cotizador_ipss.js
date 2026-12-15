@@ -43,8 +43,8 @@ const DISPONIBILIDAD_SEDES = {
   'INGENIERIA EN ELECTRICIDAD': ['Santiago · Semipresencial', 'Concepción · Semipresencial'],
   'TECNICO EN ELECTRICIDAD': ['Santiago · Semipresencial', 'Concepción · Semipresencial'],
   'TECNICO EN MANTENIMIENTO INDUSTRIAL': ['Santiago · Semipresencial'],
-  'INGENIERIA EN AUTOMATIZACION Y CONTROL INDUSTRIAL': ['Online'],
-  'TECNICO EN AUTOMATIZACION Y CONTROL INDUSTRIAL': ['Online'],
+  'INGENIERIA EN AUTOMATIZACION INDUSTRIAL': ['Online'],
+  'TECNICO EN AUTOMATIZACION INDUSTRIAL': ['Online'],
   'TECNICO EN GESTION INDUSTRIAL': ['Online'],
   'TECNICO EN INSTALACIONES ELECTRICAS': ['Santiago · Semipresencial', 'Concepción · Semipresencial'],
   'TECNICO EN CONTROL INDUSTRIAL': ['Online'],
@@ -160,12 +160,72 @@ const CARRERAS_2027 = [
   { n: 'TÉCNICO EN PROGRAMACIÓN / ANÁLISIS DE SISTEMAS', modalidades: { online: 2307000, diurno: 2338000, vespertino: 2559000, semipresencial: null } },
 ];
 
+const INFO_CARRERAS = {
+  'ADMINISTRACION PUBLICA': { duracion: '4 años', salidaIntermedia: 'Técnico en Administración Pública' },
+  'AUDITORIA': { duracion: '4 años', salidaIntermedia: 'Contabilidad General' },
+  'CONTABILIDAD GENERAL': { duracion: '2 años y medio', salidaIntermedia: null },
+  'INGENIERIA EN ADMINISTRACION DE EMPRESAS': { duracion: '4 años', salidaIntermedia: 'Técnico en Administración de Empresas' },
+  'INGENIERIA EN ARQUITECTURA CLOUD': { duracion: '4 años', salidaIntermedia: 'Técnico en Infraestructura Cloud' },
+  'INGENIERIA EN AUTOMATIZACION INDUSTRIAL': { duracion: '4 años', salidaIntermedia: 'Técnico en Automatización Industrial' },
+  'INGENIERIA EN CIBERSEGURIDAD': { duracion: '4 años', salidaIntermedia: 'Técnico en Ciberseguridad' },
+  'INGENIERIA EN CIENCIA DE DATOS': { duracion: '4 años', salidaIntermedia: 'Técnico en Ciencia de Datos' },
+  'INGENIERIA EN COMERCIO EXTERIOR': { duracion: '4 años', salidaIntermedia: 'Técnico en Comercio Exterior' },
+  'INGENIERIA EN CONECTIVIDAD Y REDES': { duracion: '4 años', salidaIntermedia: 'Técnico en Conectividad y Redes' },
+  'INGENIERIA EN CONSTRUCCION': { duracion: '4 años', salidaIntermedia: 'Técnico en Construcción' },
+  'INGENIERIA EN ELECTRICIDAD': { duracion: '4 años', salidaIntermedia: 'Técnico en Electricidad' },
+  'INGENIERIA EN FINANZAS': { duracion: '4 años', salidaIntermedia: 'Técnico en Finanzas' },
+  'INGENIERIA EN INFORMATICA': { duracion: '4 años', salidaIntermedia: 'Técnico en Programación y Análisis de Sistemas' },
+  'INGENIERIA EN INTELIGENCIA ARTIFICIAL': { duracion: '4 años', salidaIntermedia: 'Técnico en Inteligencia Artificial' },
+  'INGENIERIA EN LOGISTICA': { duracion: '4 años', salidaIntermedia: 'Técnico en Logística' },
+  'INGENIERIA EN MARKETING DIGITAL': { duracion: '4 años', salidaIntermedia: 'Técnico en Marketing Digital' },
+  'INGENIERIA EN OPERACIONES MINERAS': { duracion: '4 años', salidaIntermedia: 'Técnico en Operaciones Mineras' },
+  'INGENIERIA EN PREVENCION DE RIESGOS': { duracion: '4 años', salidaIntermedia: 'Técnico en Prevención de Riesgos' },
+  'INGENIERIA EN RRHH': { duracion: '4 años', salidaIntermedia: 'Técnico en Recursos Humanos' },
+  'INGENIERIA EN SEGURIDAD PRIVADA': { duracion: '4 años', salidaIntermedia: 'Técnico en Seguridad Privada' },
+  'INGENIERIA INDUSTRIAL': { duracion: '4 años', salidaIntermedia: 'Técnico en Gestión Industrial' },
+  'NATUROPATIA': { duracion: '4 años', salidaIntermedia: 'Técnico en Salud Natural y Terapias Complementarias' },
+  'TECNICO EN ADMINISTRACION DE EMPRESAS': { duracion: '2 años', salidaIntermedia: null },
+  'TECNICO EN ADMINISTRACION PUBLICA': { duracion: '2 años y medio', salidaIntermedia: null },
+  'TECNICO EN AUTOMATIZACION INDUSTRIAL': { duracion: '2 años', salidaIntermedia: null },
+  'TECNICO EN CIBERSEGURIDAD': { duracion: '2 años', salidaIntermedia: null },
+  'TECNICO EN CIENCIA DE DATOS': { duracion: '2 años y medio', salidaIntermedia: null },
+  'TECNICO EN COMERCIO EXTERIOR': { duracion: '2 años y medio', salidaIntermedia: null },
+  'TECNICO EN CONECTIVIDAD Y REDES': { duracion: '2 años', salidaIntermedia: null },
+  'TECNICO EN CONSTRUCCION': { duracion: '2 años', salidaIntermedia: null },
+  'TECNICO EN CONTROL INDUSTRIAL': { duracion: '2 años', salidaIntermedia: null },
+  'TECNICO EN ELECTRICIDAD': { duracion: '2 años', salidaIntermedia: null },
+  'TECNICO EN ENFERMERIA': { duracion: '2 años y medio', salidaIntermedia: null },
+  'TECNICO EN ENFERMERIA E INSTRUMENTACION QUIRURGICA': { duracion: '2 años y medio', salidaIntermedia: null },
+  'TECNICO EN FARMACIA': { duracion: '2 años y medio', salidaIntermedia: null },
+  'TECNICO EN FINANZAS': { duracion: '2 años y medio', salidaIntermedia: null },
+  'TECNICO EN GESTION INDUSTRIAL': { duracion: '2 años y medio', salidaIntermedia: null },
+  'TECNICO EN IMAGENOLOGIA': { duracion: '2 años', salidaIntermedia: null },
+  'TECNICO EN INFRAESTRUCTURA CLOUD': { duracion: '2 años y medio', salidaIntermedia: null },
+  'TECNICO EN INSTALACIONES ELECTRICAS': { duracion: '2 años', salidaIntermedia: null },
+  'TECNICO EN INTELIGENCIA ARTIFICIAL': { duracion: '2 años', salidaIntermedia: null },
+  'TECNICO EN LOGISTICA': { duracion: '2 años', salidaIntermedia: null },
+  'TECNICO EN MANTENIMIENTO INDUSTRIAL': { duracion: '2 años', salidaIntermedia: null },
+  'TECNICO EN MARKETING DIGITAL': { duracion: '2 años y medio', salidaIntermedia: null },
+  'TECNICO EN ODONTOLOGIA': { duracion: '2 años y medio', salidaIntermedia: null },
+  'TECNICO EN OPERACIONES MINERAS': { duracion: '2 años', salidaIntermedia: null },
+  'TECNICO EN PREVENCION DE RIESGOS': { duracion: '2 años y medio', salidaIntermedia: null },
+  'TECNICO EN PROGRAMACION / ANALISIS DE SISTEMAS': { duracion: '2 años', salidaIntermedia: null },
+  'TECNICO EN RRHH': { duracion: '2 años y medio', salidaIntermedia: null },
+  'TECNICO VETERINARIO (ANIMALES DE COMPANIA)': { duracion: '2 años y medio', salidaIntermedia: null },
+};
+
+const MATRICULA_REFERENCIAL = 184000;
+const FECHA_PRIMERA_CUOTA = '5 de marzo de 2027';
+const FECHA_INICIO_CLASES = '29 de marzo de 2027';
+const ACREDITACION = 'Acreditado 4 años · Nivel Avanzado (CNA)';
+
 const CATALOGOS = {
   '2027': { label: 'Nuevas carreras 2027', items: CARRERAS_2027 },
 };
 
 const elements = {
   categoria: document.getElementById('selCategoria'),
+  nombre: document.getElementById('inpNombre'),
   carrera: document.getElementById('selCarrera'),
   carrerasList: document.getElementById('carrerasList'),
   sedesDisponibles: document.getElementById('sedesDisponibles'),
@@ -178,14 +238,13 @@ const elements = {
   },
   botonesModalidad: MODALIDADES.map(({ key }) => document.getElementById(`btn-${key}`)),
   botonesCuotas: {
-    5: document.getElementById('cq-5'),
     10: document.getElementById('cq-10'),
     12: document.getElementById('cq-12'),
   },
 };
 
 let modSel = null;
-let cuotasSel = 10;
+let cuotasSel = 12;
 let notifTimer = null;
 
 function getCuotasDisponibles() {
@@ -193,20 +252,22 @@ function getCuotasDisponibles() {
 }
 
 function actualizarCuotasDisponibles() {
-  const cuotasDisponibles = getCuotasDisponibles();
-  const cuotaInicial = cuotasDisponibles.includes(cuotasSel) ? cuotasSel : cuotasDisponibles[0];
-  cuotasSel = cuotaInicial;
-
   Object.entries(elements.botonesCuotas).forEach(([valor, boton]) => {
-    const cuota = Number(valor);
-    const visible = cuotasDisponibles.includes(cuota);
-    boton.style.display = visible ? '' : 'none';
-    boton.classList.toggle('active', cuota === cuotaInicial);
+    boton.classList.toggle('active', Number(valor) === cuotasSel);
   });
 }
 
 function formatMoney(value) {
   return value == null ? '—' : `$${Math.round(value).toLocaleString('es-CL')}`;
+}
+
+function escapeHtml(texto) {
+  return String(texto)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
 function getCatalogoActual() {
@@ -219,11 +280,8 @@ function getCarrera() {
 
   if (!texto) return null;
 
-  const matchExact = catalogo.items.find((item) => item.n.toLowerCase() === texto.toLowerCase());
-  if (matchExact) return matchExact;
-
-  const matchPartial = catalogo.items.find((item) => item.n.toLowerCase().includes(texto.toLowerCase()));
-  return matchPartial || null;
+  const textoNormalizado = normalizarNombreCarrera(texto);
+  return catalogo.items.find((item) => normalizarNombreCarrera(item.n) === textoNormalizado) || null;
 }
 
 function resetModalidades() {
@@ -243,11 +301,11 @@ function seleccionarCarrera(nombre) {
 
 function fillCarreras() {
   const catalogo = getCatalogoActual();
-  const query = (elements.carrera.value || '').trim().toLowerCase();
+  const query = normalizarNombreCarrera(elements.carrera.value || '');
 
   const opciones = catalogo.items.filter((carrera) => {
     if (!query) return true;
-    return carrera.n.toLowerCase().includes(query);
+    return normalizarNombreCarrera(carrera.n).includes(query);
   });
 
   elements.carrerasList.innerHTML = '';
@@ -259,7 +317,7 @@ function fillCarreras() {
     option.textContent = carrera.n;
     option.setAttribute('role', 'option');
 
-    if (elements.carrera.value && carrera.n.toLowerCase() === elements.carrera.value.toLowerCase()) {
+    if (query && normalizarNombreCarrera(carrera.n) === query) {
       option.classList.add('is-selected');
     }
 
@@ -357,11 +415,29 @@ function generarTarjeta(desplazar = true) {
   const arancelBase = carrera.modalidades[modSel];
   const descuentoPct = Number(elements.descuento?.value || 0);
   const arancelFinal = Math.round(arancelBase * (1 - descuentoPct / 100));
-  const ahorro = Math.max(0, arancelBase - arancelFinal);
   const mensual = Math.round(arancelFinal / cuotasSel);
-  const catalogo = getCatalogoActual();
+  const cuotasAlt = cuotasSel === 12 ? 10 : 12;
+  const mensualAlt = Math.round(arancelFinal / cuotasAlt);
+  const ahorroPrimerAnio = (arancelBase - arancelFinal) + MATRICULA_REFERENCIAL;
+  const info = INFO_CARRERAS[normalizarNombreCarrera(carrera.n)];
+  const nombre = (elements.nombre?.value || '').trim();
   const modalidad = MODALIDADES.find((item) => item.key === modSel)?.label || modSel;
-  const disponibilidadHtml = renderSedesDisponibles(carrera, modSel);
+
+  const metaHtml = info
+    ? `<div class="t-course-meta">
+          <span class="t-meta-item">${info.duracion}</span>
+          ${info.salidaIntermedia ? '<span class="t-meta-sep">·</span><span class="t-meta-item">Título técnico a los 2 años</span>' : ''}
+        </div>`
+    : '';
+  const nombreHtml = nombre
+    ? `<span class="t-course-for">Cotización para ${escapeHtml(nombre)}</span>`
+    : '';
+  const sedesHtml = modSel === 'online'
+    ? ''
+    : `<div class="t-availability quote-availability">
+          <span class="t-availability-title">Sedes disponibles</span>
+          <div class="t-campus-options">${renderSedesDisponibles(carrera, modSel)}</div>
+        </div>`;
 
   elements.tarjetaContainer.innerHTML = `
     <div class="tarjeta">
@@ -373,32 +449,34 @@ function generarTarjeta(desplazar = true) {
         <div class="quote-tags">
           <span class="quote-tag">${modalidad}</span>
         </div>
+        ${metaHtml}
+        ${nombreHtml}
       </div>
       <div class="t-body">
         <div class="quote-monthly">
           <span class="quote-label">Mensualidad</span>
           <strong>${formatMoney(mensual)}</strong>
           <span class="quote-installments">en ${cuotasSel} cuotas</span>
+          <span class="quote-alt">o ${formatMoney(mensualAlt)} en ${cuotasAlt} cuotas</span>
         </div>
         <div class="quote-prices">
           <div class="quote-price">
-            <span>Arancel referencial 2027</span>
-            <strong>${formatMoney(arancelBase)}</strong>
-          </div>
-          <div class="quote-price quote-price-final">
-            <span>Arancel con descuento 2027</span>
+            <span class="quote-price-label">Arancel anual 2027</span>
+            <s class="quote-price-old">${formatMoney(arancelBase)}</s>
             <strong>${formatMoney(arancelFinal)}</strong>
+          </div>
+          <div class="quote-price">
+            <span class="quote-price-label">Matrícula</span>
+            <s class="quote-price-old">${formatMoney(MATRICULA_REFERENCIAL)}</s>
+            <strong class="quote-price-free">$0</strong>
           </div>
         </div>
         <div class="quote-savings">
-          <span class="quote-savings-label">Descuento aplicado</span>
-          <strong>${descuentoPct}%</strong>
-          <span class="quote-savings-amount">Ahorro estimado: ${formatMoney(ahorro)}</span>
+          <strong class="quote-savings-title">Beca ${descuentoPct}% por toda la carrera</strong>
+          <span class="quote-savings-amount">Ahorro primer año: <b>${formatMoney(ahorroPrimerAnio)}</b></span>
         </div>
-        <div class="t-availability quote-availability">
-          <span class="t-availability-title">Sedes disponibles</span>
-          <div class="t-campus-options">${disponibilidadHtml}</div>
-        </div>
+        ${sedesHtml}
+        <div class="quote-footer">${ACREDITACION}</div>
       </div>
     </div>`;
 
@@ -442,6 +520,7 @@ function init() {
     if (!carrera) {
       mostrarNotif('⚠️ No se encontró una carrera coincidente');
       setCarrerasListVisible(false);
+      actualizarModalidades();
       return;
     }
     setCarrerasListVisible(false);
@@ -459,7 +538,6 @@ function init() {
   elements.botonesModalidad.forEach((boton) => {
     boton.addEventListener('click', () => seleccionarModalidad(boton.id.replace('btn-', '')));
   });
-  elements.botonesCuotas[5].addEventListener('click', () => seleccionarCuotas(5));
   elements.botonesCuotas[10].addEventListener('click', () => seleccionarCuotas(10));
   elements.botonesCuotas[12].addEventListener('click', () => seleccionarCuotas(12));
   if (elements.descuento) {
@@ -469,6 +547,15 @@ function init() {
       if (elements.preview.classList.contains('visible')) generarTarjeta(false);
     });
   }
+  if (elements.nombre) {
+    elements.nombre.addEventListener('input', () => {
+      if (elements.preview.classList.contains('visible')) generarTarjeta(false);
+    });
+  }
+  elements.notif.addEventListener('click', () => {
+    clearTimeout(notifTimer);
+    elements.notif.style.display = 'none';
+  });
   document.querySelector('.btn-gen').addEventListener('click', generarTarjeta);
 }
 
