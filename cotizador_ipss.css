@@ -341,6 +341,101 @@ select:focus,
   font-weight: 700;
 }
 
+/* ---- Fecha "Beneficios válidos hasta" (Flatpickr) ---- */
+.date-wrap {
+  position: relative;
+}
+
+.date-input {
+  padding-right: 38px;
+  cursor: pointer;
+}
+
+/* Flatpickr marca el input como readonly: que no se vea deshabilitado */
+.date-input[readonly] {
+  background-color: #fafafa;
+}
+
+.date-clear {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  display: none;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.date-clear.visible {
+  display: block;
+}
+
+.date-clear:hover {
+  background: var(--primary-soft);
+  color: var(--primary-strong);
+}
+
+.flatpickr-calendar {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  border: 1px solid #dfe7f1;
+  border-radius: 10px;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+}
+
+.flatpickr-calendar.arrowTop::before,
+.flatpickr-calendar.arrowTop::after {
+  display: none;
+}
+
+.flatpickr-months .flatpickr-month,
+.flatpickr-current-month .flatpickr-monthDropdown-months,
+span.flatpickr-weekday {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.flatpickr-months .flatpickr-prev-month:hover svg,
+.flatpickr-months .flatpickr-next-month:hover svg {
+  fill: var(--primary-strong);
+}
+
+.flatpickr-day {
+  border-radius: 8px;
+  color: var(--text);
+}
+
+.flatpickr-day:hover,
+.flatpickr-day:focus {
+  background: var(--primary-soft);
+  border-color: var(--primary-soft);
+}
+
+.flatpickr-day.today {
+  border-color: var(--primary-strong);
+}
+
+.flatpickr-day.selected,
+.flatpickr-day.selected:hover,
+.flatpickr-day.selected:focus {
+  background: var(--primary-strong);
+  border-color: var(--primary-strong);
+  color: #fff;
+}
+
+.flatpickr-day.flatpickr-disabled,
+.flatpickr-day.flatpickr-disabled:hover {
+  color: rgba(100, 116, 139, 0.35);
+  background: transparent;
+  border-color: transparent;
+}
+
 .search-input::-webkit-calendar-picker-indicator {
   opacity: 0.7;
   cursor: pointer;
@@ -678,10 +773,6 @@ select:focus,
 }
 
 .t-course-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 6px;
   margin-top: 8px;
   color: rgba(255, 255, 255, 0.85);
   font-size: 12px;
@@ -689,22 +780,14 @@ select:focus,
   line-height: 1.3;
 }
 
-.t-meta-item {
-  color: rgba(255, 255, 255, 0.85);
-}
-
-.t-meta-sep {
-  color: rgba(255, 255, 255, 0.5);
-}
-
-.t-course-for {
-  display: block;
+.t-course-exit {
   margin-top: 6px;
   padding-top: 6px;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
-  color: #fff;
+  color: rgba(255, 255, 255, 0.85);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
+  line-height: 1.35;
 }
 
 .quote-monthly {
@@ -791,6 +874,32 @@ select:focus,
 
 .quote-price strong.quote-price-free {
   color: #0f7a3d;
+}
+
+/* Arancel sin beca: mismo tamaño que el valor con beca, tachado y apagado */
+.quote-price-old-full {
+  color: #94a3b8;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.quote-price-note {
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.quote-deadline {
+  margin-top: 9px;
+  padding: 8px 10px;
+  border: 1px solid #f5d77a;
+  border-radius: 10px;
+  background: var(--warning-soft);
+  color: var(--warning);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.3;
+  text-align: center;
 }
 
 .quote-savings {

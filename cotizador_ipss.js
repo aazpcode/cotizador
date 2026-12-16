@@ -214,6 +214,33 @@ const INFO_CARRERAS = {
   'TECNICO VETERINARIO (ANIMALES DE COMPANIA)': { duracion: '2 años y medio', salidaIntermedia: null },
 };
 
+// Salida intermedia (a los 2 años) de las carreras profesionales.
+// Claves escritas como en CARRERAS_2027 y normalizadas con normalizarNombreCarrera().
+const SALIDAS_INTERMEDIAS = Object.fromEntries(Object.entries({
+  'ADMINISTRACIÓN PÚBLICA': 'Técnico en Administración Pública',
+  'AUDITORÍA': 'Contabilidad General',
+  'INGENIERÍA INDUSTRIAL': 'Técnico en Gestión Industrial',
+  'INGENIERÍA EN ADMINISTRACIÓN DE EMPRESAS': 'Técnico en Administración de Empresas',
+  'INGENIERÍA EN ARQUITECTURA CLOUD': 'Técnico en Infraestructura Cloud',
+  'INGENIERÍA EN AUTOMATIZACIÓN INDUSTRIAL': 'Técnico en Automatización Industrial',
+  'INGENIERÍA EN CIBERSEGURIDAD': 'Técnico en Ciberseguridad',
+  'INGENIERÍA EN CIENCIA DE DATOS': 'Técnico en Ciencia de Datos',
+  'INGENIERÍA EN COMERCIO EXTERIOR': 'Técnico en Comercio Exterior',
+  'INGENIERÍA EN CONECTIVIDAD Y REDES': 'Técnico en Conectividad y Redes',
+  'INGENIERÍA EN CONSTRUCCIÓN': 'Técnico en Construcción',
+  'INGENIERÍA EN ELECTRICIDAD': 'Técnico en Electricidad',
+  'INGENIERÍA EN FINANZAS': 'Técnico en Finanzas',
+  'INGENIERÍA EN INFORMÁTICA': 'Técnico en Programación y Análisis de Sistemas',
+  'INGENIERÍA EN INTELIGENCIA ARTIFICIAL': 'Técnico en Inteligencia Artificial',
+  'INGENIERÍA EN LOGÍSTICA': 'Técnico en Logística',
+  'INGENIERÍA EN MARKETING DIGITAL': 'Técnico en Marketing Digital',
+  'INGENIERÍA EN OPERACIONES MINERAS': 'Técnico en Operaciones Mineras',
+  'INGENIERÍA EN PREVENCIÓN DE RIESGOS': 'Técnico en Prevención de Riesgos',
+  'INGENIERÍA EN RRHH': 'Técnico en Recursos Humanos',
+  'INGENIERÍA EN SEGURIDAD PRIVADA': 'Técnico en Seguridad Privada',
+  'NATUROPATÍA': 'Técnico en Salud Natural y Terapias Complementarias',
+}).map(([carrera, salida]) => [normalizarNombreCarrera(carrera), salida]));
+
 const MATRICULA_REFERENCIAL = 184000;
 const FECHA_PRIMERA_CUOTA = '5 de marzo de 2027';
 const FECHA_INICIO_CLASES = '29 de marzo de 2027';
@@ -225,7 +252,7 @@ const CATALOGOS = {
 
 const elements = {
   categoria: document.getElementById('selCategoria'),
-  nombre: document.getElementById('inpNombre'),
+  vigencia: document.getElementById('inpVigencia'),
   carrera: document.getElementById('selCarrera'),
   carrerasList: document.getElementById('carrerasList'),
   sedesDisponibles: document.getElementById('sedesDisponibles'),
@@ -264,13 +291,51 @@ function formatMoney(value) {
   return value == null ? '—' : `$${Math.round(value).toLocaleString('es-CL')}`;
 }
 
-function escapeHtml(texto) {
-  return String(texto)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
+// Calendario de "Beneficios válidos hasta" (Flatpickr). null si el CDN no cargó.
+let vigenciaPicker = null;
+
+// Date de Flatpickr → "viernes 18 de diciembre" (sin año).
+// Flatpickr entrega la fecha en hora local a medianoche, así que no hay corrimiento
+// por zona horaria. Devuelve null si no hay fecha.
+function formatearVigencia(fecha) {
+  if (!(fecha instanceof Date)) return null;
+  return fecha
+    .toLocaleDateString('es-CL', { weekday: 'long', day: 'numeric', month: 'long' })
+    .replace(',', '');
+}
+
+function iniciarCalendarioVigencia() {
+  const input = elements.vigencia;
+  const botonQuitar = document.getElementById('btnVigenciaClear');
+  if (!input) return;
+
+  const actualizarBotonQuitar = () => {
+    botonQuitar?.classList.toggle('visible', Boolean(input.value));
+  };
+
+  if (typeof window.flatpickr !== 'function') {
+    input.disabled = true;
+    input.placeholder = 'Calendario no disponible';
+    return;
+  }
+
+  vigenciaPicker = window.flatpickr(input, {
+    locale: 'es',
+    dateFormat: 'd/m/Y',
+    minDate: 'today',
+    allowInput: false,
+    // Usa el calendario de Flatpickr también en celular (no el selector nativo),
+    // para que el formato y el estilo sean iguales en todos lados.
+    disableMobile: true,
+    onChange: () => {
+      actualizarBotonQuitar();
+      refrescarSalidas();
+    },
+  });
+
+  botonQuitar?.addEventListener('click', () => {
+    vigenciaPicker.clear(); // dispara onChange
+  });
 }
 
 function getCatalogoActual() {
@@ -419,6 +484,9 @@ function calcularCotizacion() {
   const descuentoPct = Number(elements.descuento?.value || 0);
   const arancelFinal = Math.round(arancelBase * (1 - descuentoPct / 100));
   const cuotasAlt = cuotasSel === 12 ? 10 : 12;
+  const clave = normalizarNombreCarrera(carrera.n);
+  const info = INFO_CARRERAS[clave];
+  const tipoCarrera = info?.duracion === '4 años' ? 'Carrera profesional' : 'Carrera técnica';
 
   return {
     carrera,
@@ -431,8 +499,10 @@ function calcularCotizacion() {
     mensual12: Math.round(arancelFinal / 12),
     mensual10: Math.round(arancelFinal / 10),
     ahorroPrimerAnio: (arancelBase - arancelFinal) + MATRICULA_REFERENCIAL,
-    info: INFO_CARRERAS[normalizarNombreCarrera(carrera.n)],
-    nombre: (elements.nombre?.value || '').trim(),
+    // "Carrera profesional · 4 años" (null si la carrera no tiene duración informada)
+    tipoDuracion: info ? `${tipoCarrera} · ${info.duracion}` : null,
+    salidaIntermedia: SALIDAS_INTERMEDIAS[clave] || null,
+    vigencia: formatearVigencia(vigenciaPicker?.selectedDates[0]),
     modalidad: MODALIDADES.find((item) => item.key === modSel)?.label || modSel,
   };
 }
@@ -453,25 +523,24 @@ function formatoTitulo(nombre) {
 }
 
 function armarTextoWhatsapp(c) {
-  const duracion = c.info
-    ? ` · Duración: ${c.info.duracion}${c.info.salidaIntermedia ? ' · Título técnico a los 2 años' : ''}`
-    : '';
   const primeraCuota = FECHA_PRIMERA_CUOTA.replace(/ de \d{4}$/, '');
   const cierre = elements.cierre?.value || '';
 
-  const lineas = [];
-  if (c.nombre) lineas.push(`${c.nombre}, te comparto los aranceles 👇`, '');
-  lineas.push(
+  const lineas = [
     `📋 *Aranceles 2027 · ${formatoTitulo(c.carrera.n)}*`,
-    `${c.modalidad}${duracion}`,
+    [c.modalidad, c.tipoDuracion].filter(Boolean).join(' · '),
+  ];
+  if (c.salidaIntermedia) lineas.push(`🎓 *Salida intermedia:* ${c.salidaIntermedia} a los 2 años`);
+  lineas.push(
     '',
     `💰 *Arancel anual:* ~${formatMoney(c.arancelBase)}~ → *${formatMoney(c.arancelFinal)}*`,
-    `(${c.descuentoPct}% de beca por toda la carrera)`,
-    `🎓 *Matrícula:* ~${formatMoney(MATRICULA_REFERENCIAL)}~ *$0*`,
+    `(${c.descuentoPct}% de beca por la duración formal de la carrera)`,
+    `🎓 *Matrícula 2027:* ~${formatMoney(MATRICULA_REFERENCIAL)}~ *$0* (solo primer año)`,
     '',
     `💳 12 cuotas de *${formatMoney(c.mensual12)}* o 10 cuotas de *${formatMoney(c.mensual10)}*`,
     `📅 *Primera cuota:* ${primeraCuota} · *Clases:* ${FECHA_INICIO_CLASES}`,
   );
+  if (c.vigencia) lineas.push('', `⏳ *Beneficios válidos hasta el ${c.vigencia}*`);
   if (cierre) lineas.push('', cierre);
   return lineas.join('\n');
 }
@@ -522,17 +591,17 @@ function generarTarjeta(desplazar = true) {
 
   const {
     carrera, arancelBase, descuentoPct, arancelFinal, mensual,
-    cuotasAlt, mensualAlt, ahorroPrimerAnio, info, nombre, modalidad,
+    cuotasAlt, mensualAlt, ahorroPrimerAnio, tipoDuracion, salidaIntermedia, vigencia, modalidad,
   } = c;
 
-  const metaHtml = info
-    ? `<div class="t-course-meta">
-          <span class="t-meta-item">${info.duracion}</span>
-          ${info.salidaIntermedia ? '<span class="t-meta-sep">·</span><span class="t-meta-item">Título técnico a los 2 años</span>' : ''}
-        </div>`
+  const metaHtml = tipoDuracion
+    ? `<div class="t-course-meta">${tipoDuracion}</div>`
     : '';
-  const nombreHtml = nombre
-    ? `<span class="t-course-for">Cotización para ${escapeHtml(nombre)}</span>`
+  const salidaHtml = salidaIntermedia
+    ? `<div class="t-course-exit">🎓 Salida intermedia: ${salidaIntermedia} a los 2 años</div>`
+    : '';
+  const vigenciaHtml = vigencia
+    ? `<div class="quote-deadline">⏳ Beneficios válidos hasta el ${vigencia}</div>`
     : '';
   const sedesHtml = modSel === 'online'
     ? ''
@@ -552,7 +621,7 @@ function generarTarjeta(desplazar = true) {
           <span class="quote-tag">${modalidad}</span>
         </div>
         ${metaHtml}
-        ${nombreHtml}
+        ${salidaHtml}
       </div>
       <div class="t-body">
         <div class="quote-monthly">
@@ -564,20 +633,22 @@ function generarTarjeta(desplazar = true) {
         <div class="quote-prices">
           <div class="quote-price">
             <span class="quote-price-label">Arancel anual 2027</span>
-            <s class="quote-price-old">${formatMoney(arancelBase)}</s>
+            <s class="quote-price-old quote-price-old-full">${formatMoney(arancelBase)}</s>
             <strong>${formatMoney(arancelFinal)}</strong>
           </div>
           <div class="quote-price">
-            <span class="quote-price-label">Matrícula</span>
+            <span class="quote-price-label">Matrícula 2027</span>
             <s class="quote-price-old">${formatMoney(MATRICULA_REFERENCIAL)}</s>
             <strong class="quote-price-free">$0</strong>
+            <span class="quote-price-note">Solo primer año</span>
           </div>
         </div>
         <div class="quote-savings">
-          <strong class="quote-savings-title">Beca ${descuentoPct}% por toda la carrera</strong>
+          <strong class="quote-savings-title">Beca ${descuentoPct}% por la duración formal de la carrera</strong>
           <span class="quote-savings-amount">Ahorro primer año: <b>${formatMoney(ahorroPrimerAnio)}</b></span>
         </div>
         ${sedesHtml}
+        ${vigenciaHtml}
         <div class="quote-footer">${ACREDITACION}</div>
       </div>
     </div>`;
@@ -649,9 +720,7 @@ function init() {
       refrescarSalidas();
     });
   }
-  if (elements.nombre) {
-    elements.nombre.addEventListener('input', refrescarSalidas);
-  }
+  iniciarCalendarioVigencia();
   if (elements.cierre) {
     elements.cierre.addEventListener('change', refrescarSalidas);
   }

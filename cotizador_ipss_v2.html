@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Generador de Cotizaciones IPSS</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css">
 <link rel="stylesheet" href="cotizador_ipss.css">
 </head>
 <body>
@@ -24,14 +25,11 @@
     </div>
 
     <div class="field">
-      <label for="inpNombre">Postulante</label>
-      <input
-        type="text"
-        id="inpNombre"
-        class="search-input"
-        placeholder="Nombre del postulante (opcional)"
-        autocomplete="off"
-      >
+      <label for="inpVigencia">Beneficios válidos hasta</label>
+      <div class="date-wrap">
+        <input type="text" id="inpVigencia" class="search-input date-input" placeholder="dd/mm/aaaa" autocomplete="off">
+        <button type="button" class="date-clear" id="btnVigenciaClear" aria-label="Quitar fecha" title="Quitar fecha">×</button>
+      </div>
     </div>
 
     <div class="field">
@@ -109,6 +107,8 @@
 </div>
 <div class="notif" id="notif"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/l10n/es.js"></script>
 <script src="cotizador_ipss.js"></script>
 
 </body>
