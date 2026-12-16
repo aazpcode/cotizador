@@ -876,7 +876,7 @@ span.flatpickr-weekday {
   color: #0f7a3d;
 }
 
-/* Arancel sin beca: mismo tamaño que el valor con beca, tachado y apagado */
+/* Valor tachado (arancel sin beca, matrícula): mismo tamaño que el valor real, en gris */
 .quote-price-old-full {
   color: #94a3b8;
   font-size: 15px;

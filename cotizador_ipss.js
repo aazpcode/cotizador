@@ -638,7 +638,7 @@ function generarTarjeta(desplazar = true) {
           </div>
           <div class="quote-price">
             <span class="quote-price-label">Matrícula 2027</span>
-            <s class="quote-price-old">${formatMoney(MATRICULA_REFERENCIAL)}</s>
+            <s class="quote-price-old quote-price-old-full">${formatMoney(MATRICULA_REFERENCIAL)}</s>
             <strong class="quote-price-free">$0</strong>
             <span class="quote-price-note">Solo primer año</span>
           </div>
