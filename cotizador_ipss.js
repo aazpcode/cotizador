@@ -241,6 +241,32 @@ const SALIDAS_INTERMEDIAS = Object.fromEntries(Object.entries({
   'NATUROPATÍA': 'Técnico en Salud Natural y Terapias Complementarias',
 }).map(([carrera, salida]) => [normalizarNombreCarrera(carrera), salida]));
 
+// Continuidad de estudios de las carreras técnicas (lo inverso de la salida intermedia).
+// Claves escritas como en CARRERAS_2027 y normalizadas con normalizarNombreCarrera().
+const CONTINUIDADES = Object.fromEntries(Object.entries({
+  'TÉCNICO EN ADMINISTRACIÓN PÚBLICA': 'Administración Pública',
+  'CONTABILIDAD GENERAL': 'Auditoría',
+  'TÉCNICO EN ADMINISTRACIÓN DE EMPRESAS': 'Ingeniería en Administración de Empresas',
+  'TÉCNICO EN COMERCIO EXTERIOR': 'Ingeniería en Comercio Exterior',
+  'TÉCNICO EN FINANZAS': 'Ingeniería en Finanzas',
+  'TÉCNICO EN LOGÍSTICA': 'Ingeniería en Logística',
+  'TÉCNICO EN MARKETING DIGITAL': 'Ingeniería en Marketing Digital',
+  'TÉCNICO EN RRHH': 'Ingeniería en Recursos Humanos',
+  'TÉCNICO EN CONSTRUCCIÓN': 'Ingeniería en Construcción',
+  'TÉCNICO EN ELECTRICIDAD': 'Ingeniería en Electricidad',
+  'TÉCNICO EN OPERACIONES MINERAS': 'Ingeniería en Operaciones Mineras',
+  'TÉCNICO EN PREVENCIÓN DE RIESGOS': 'Ingeniería en Prevención de Riesgos',
+  'TÉCNICO EN GESTIÓN INDUSTRIAL': 'Ingeniería Industrial',
+  'TÉCNICO EN CONTROL INDUSTRIAL': 'Ingeniería Industrial',
+  'TÉCNICO EN AUTOMATIZACIÓN INDUSTRIAL': 'Ingeniería en Automatización Industrial',
+  'TÉCNICO EN INFRAESTRUCTURA CLOUD': 'Ingeniería en Arquitectura Cloud',
+  'TÉCNICO EN CIBERSEGURIDAD': 'Ingeniería en Ciberseguridad',
+  'TÉCNICO EN CIENCIA DE DATOS': 'Ingeniería en Ciencia de Datos',
+  'TÉCNICO EN CONECTIVIDAD Y REDES': 'Ingeniería en Conectividad y Redes',
+  'TÉCNICO EN PROGRAMACIÓN / ANÁLISIS DE SISTEMAS': 'Ingeniería en Informática',
+  'TÉCNICO EN INTELIGENCIA ARTIFICIAL': 'Ingeniería en Inteligencia Artificial',
+}).map(([carrera, continuidad]) => [normalizarNombreCarrera(carrera), continuidad]));
+
 const MATRICULA_REFERENCIAL = 184000;
 const FECHA_PRIMERA_CUOTA = '5 de marzo de 2027';
 const FECHA_INICIO_CLASES = '29 de marzo de 2027';
@@ -502,6 +528,8 @@ function calcularCotizacion() {
     // "Carrera profesional · 4 años" (null si la carrera no tiene duración informada)
     tipoDuracion: info ? `${tipoCarrera} · ${info.duracion}` : null,
     salidaIntermedia: SALIDAS_INTERMEDIAS[clave] || null,
+    // Nunca ambas líneas a la vez: si hay salida intermedia, no se muestra continuidad.
+    continuidad: SALIDAS_INTERMEDIAS[clave] ? null : (CONTINUIDADES[clave] || null),
     vigencia: formatearVigencia(vigenciaPicker?.selectedDates[0]),
     modalidad: MODALIDADES.find((item) => item.key === modSel)?.label || modSel,
   };
@@ -531,6 +559,7 @@ function armarTextoWhatsapp(c) {
     [c.modalidad, c.tipoDuracion].filter(Boolean).join(' · '),
   ];
   if (c.salidaIntermedia) lineas.push(`🎓 *Salida intermedia:* ${c.salidaIntermedia} a los 2 años`);
+  if (c.continuidad) lineas.push(`⏩ *Continuidad:* ${c.continuidad}`);
   lineas.push(
     '',
     `💰 *Arancel anual:* ~${formatMoney(c.arancelBase)}~ → *${formatMoney(c.arancelFinal)}*`,
@@ -591,7 +620,7 @@ function generarTarjeta(desplazar = true) {
 
   const {
     carrera, arancelBase, descuentoPct, arancelFinal, mensual,
-    cuotasAlt, mensualAlt, ahorroPrimerAnio, tipoDuracion, salidaIntermedia, vigencia, modalidad,
+    cuotasAlt, mensualAlt, ahorroPrimerAnio, tipoDuracion, salidaIntermedia, continuidad, vigencia, modalidad,
   } = c;
 
   const metaHtml = tipoDuracion
@@ -599,6 +628,9 @@ function generarTarjeta(desplazar = true) {
     : '';
   const salidaHtml = salidaIntermedia
     ? `<div class="t-course-exit">🎓 Salida intermedia: ${salidaIntermedia} a los 2 años</div>`
+    : '';
+  const continuidadHtml = continuidad
+    ? `<div class="t-course-exit">⏩ Continuidad: ${continuidad}</div>`
     : '';
   const vigenciaHtml = vigencia
     ? `<div class="quote-deadline">⏳ Beneficios válidos hasta el ${vigencia}</div>`
@@ -622,6 +654,7 @@ function generarTarjeta(desplazar = true) {
         </div>
         ${metaHtml}
         ${salidaHtml}
+        ${continuidadHtml}
       </div>
       <div class="t-body">
         <div class="quote-monthly">
