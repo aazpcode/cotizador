@@ -655,7 +655,7 @@ function generarTarjeta(desplazar = true) {
   elements.tarjetaContainer.innerHTML = `
     <div class="tarjeta">
       <div class="t-header-banner">
-        <img src="img/banner-principal.png" alt="Banner IPSS">
+        <img src="img/header-admision.png" alt="Banner de admisión IPSS">
       </div>
       <div class="t-coursebar">
         <span class="t-course-name">${carrera.n}</span>
