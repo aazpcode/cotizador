@@ -652,6 +652,9 @@ function generarTarjeta(desplazar = true) {
     ? ''
     : `<span class="t-course-locations">${renderSedesDisponibles(carrera, modSel)}</span>`;
 
+  const ahorroArancel = arancelBase - arancelFinal;
+  const mensualidadBase = Math.round(arancelBase / cuotasSel);
+  const mensualidadBeneficio = Math.round(arancelFinal / cuotasSel);
   elements.tarjetaContainer.innerHTML = `
     <div class="tarjeta">
       <div class="t-header-banner">
@@ -689,10 +692,28 @@ function generarTarjeta(desplazar = true) {
         </div>
         <div class="quote-savings">
           <strong class="quote-savings-title">Beca ${descuentoPct}% por la duración formal de la carrera</strong>
-          <span class="quote-savings-amount">Ahorro primer año: <b>${formatMoney(ahorroPrimerAnio)}</b></span>
+          <span class="quote-savings-amount">Ahorro total del primer año: <b>${formatMoney(ahorroPrimerAnio)}</b></span>
         </div>
         ${vigenciaHtml}
         <div class="quote-footer">${ACREDITACION}</div>
+      </div>
+    </div>
+    <div class="tarjeta-comparativa" aria-label="Comparación de aranceles">
+      <div class="comparativa-header">
+        <span>Comparativa 2027</span>
+        <strong>Ahorro ${formatMoney(ahorroArancel)}</strong>
+      </div>
+      <div class="comparativa-valores">
+        <div>
+          <span>Sin beneficios</span>
+          <strong>${formatMoney(arancelBase)}</strong>
+          <small>${formatMoney(mensualidadBase)}<b> / mes (${cuotasSel} cuotas)</b></small>
+        </div>
+        <div class="comparativa-beneficios">
+          <span>Con beneficios</span>
+          <strong>${formatMoney(arancelFinal)}</strong>
+          <small>${formatMoney(mensualidadBeneficio)}<b> / mes (${cuotasSel} cuotas)</b></small>
+        </div>
       </div>
     </div>`;
 
