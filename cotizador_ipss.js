@@ -88,22 +88,31 @@ function obtenerSedesDisponibles(carrera, modalidad) {
       : disponibilidad.endsWith(` · ${modalidadEtiqueta}`));
 }
 
+function obtenerUbicacionesDisponibles(carrera, modalidad) {
+  return [...new Set(
+    obtenerSedesDisponibles(carrera, modalidad)
+      .filter((sede) => sede !== 'Online')
+      .map((sede) => sede.split(' · ')[0])
+  )];
+}
+
 function renderSedesDisponibles(carrera, modalidad) {
   if (!carrera) return '<span class="t-availability-empty">Selecciona una carrera</span>';
   if (!modalidad) return '<span class="t-availability-empty">Selecciona una modalidad</span>';
+  if (modalidad === 'online') return '<span class="t-availability-empty">Disponible online</span>';
 
   const claveCarrera = normalizarNombreCarrera(carrera.n);
   if (!DISPONIBILIDAD_SEDES[claveCarrera]) {
     return '<span class="t-availability-empty">Disponibilidad no informada</span>';
   }
 
-  const sedes = obtenerSedesDisponibles(carrera, modalidad);
-  if (sedes.length === 0) {
+  const ubicaciones = obtenerUbicacionesDisponibles(carrera, modalidad);
+  if (ubicaciones.length === 0) {
     const etiqueta = MODALIDADES.find((item) => item.key === modalidad)?.label || modalidad;
     return `<span class="t-availability-empty">Sin sedes informadas para ${etiqueta}</span>`;
   }
 
-  return sedes.map((sede) => `<span class="t-campus-chip">${sede}</span>`).join('');
+  return `📍 ${ubicaciones.map((ubicacion) => `<strong>${ubicacion}</strong>`).join(', ')}`;
 }
 
 const CARRERAS_2027 = [
@@ -553,11 +562,15 @@ function formatoTitulo(nombre) {
 function armarTextoWhatsapp(c) {
   const primeraCuota = FECHA_PRIMERA_CUOTA.replace(/ de \d{4}$/, '');
   const cierre = elements.cierre?.value || '';
+  const ubicaciones = c.modalidad === 'Online'
+    ? []
+    : obtenerUbicacionesDisponibles(c.carrera, modSel);
 
   const lineas = [
     `📋 *Aranceles 2027 · ${formatoTitulo(c.carrera.n)}*`,
     [c.modalidad, c.tipoDuracion].filter(Boolean).join(' · '),
   ];
+  if (ubicaciones.length) lineas.push(`📍 *${ubicaciones.join(', ')}*`);
   if (c.salidaIntermedia) lineas.push(`🎓 *Salida intermedia:* ${c.salidaIntermedia} a los 2 años`);
   if (c.continuidad) lineas.push(`⏩ *Continuidad:* ${c.continuidad}`);
   lineas.push(
@@ -637,10 +650,7 @@ function generarTarjeta(desplazar = true) {
     : '';
   const sedesHtml = modSel === 'online'
     ? ''
-    : `<div class="t-availability quote-availability">
-          <span class="t-availability-title">Sedes disponibles</span>
-          <div class="t-campus-options">${renderSedesDisponibles(carrera, modSel)}</div>
-        </div>`;
+    : `<span class="t-course-locations">${renderSedesDisponibles(carrera, modSel)}</span>`;
 
   elements.tarjetaContainer.innerHTML = `
     <div class="tarjeta">
@@ -651,6 +661,7 @@ function generarTarjeta(desplazar = true) {
         <span class="t-course-name">${carrera.n}</span>
         <div class="quote-tags">
           <span class="quote-tag">${modalidad}</span>
+          ${sedesHtml}
         </div>
         ${metaHtml}
         ${salidaHtml}
@@ -680,7 +691,6 @@ function generarTarjeta(desplazar = true) {
           <strong class="quote-savings-title">Beca ${descuentoPct}% por la duración formal de la carrera</strong>
           <span class="quote-savings-amount">Ahorro primer año: <b>${formatMoney(ahorroPrimerAnio)}</b></span>
         </div>
-        ${sedesHtml}
         ${vigenciaHtml}
         <div class="quote-footer">${ACREDITACION}</div>
       </div>

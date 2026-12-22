@@ -751,6 +751,18 @@ span.flatpickr-weekday {
   text-transform: uppercase;
 }
 
+.t-course-locations {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.t-course-locations strong {
+  color: #fff;
+  font-weight: 800;
+}
+
 .t-body {
   padding: 14px 16px 12px;
 }
@@ -1025,6 +1037,21 @@ span.flatpickr-weekday {
 .t-availability-empty {
   color: #64748b;
   font-size: 11px;
+}
+
+.availability-preview {
+  margin-top: 8px;
+  padding: 7px 9px;
+  border-left: 3px solid #126456;
+  background: #f3f8f7;
+  color: #334155;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.availability-preview strong {
+  color: #126456;
+  font-weight: 800;
 }
 
 .t-mobile-summary {
